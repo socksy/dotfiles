@@ -1,4 +1,7 @@
 {
+  "permissions": {
+    "defaultMode": "auto"
+  },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
@@ -8,6 +11,12 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "promptSuggestionEnabled": false,
+  "tui": "fullscreen",
   "showThinkingSummaries": true,
-  "skipAutoPermissionPrompt": true
+  "verbose": true,
+  "preferredNotifChannel": "notifications_disabled",
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "model": "opus"
 }
