@@ -21,3 +21,8 @@ export OLLAMA_KV_CACHE_TYPE=q4_0
 if grep -q '\[profile tower\.dev-staging\]' ~/.aws/config 2>/dev/null; then
   export AWS_DEFAULT_PROFILE="tower.dev-staging"
 fi
+
+# Shared provider cache so each tofu/terraform init symlinks instead of copying
+export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
+export TG_PROVIDER_CACHE=1
+export TG_PROVIDER_CACHE_DIR="$TF_PLUGIN_CACHE_DIR"
