@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
-pushd /home/ben/code/nixconf > /dev/null
-nixfmt *.nix
-nixfmt framework/*.nix
-nixfmt modules/*.nix
-# can only run in sudo
-[ "$UID" -eq 0 ] || exec sudo HYPRLAND_INSTANCE_SIGNATURE=$HYPRLAND_INSTANCE_SIGNATURE bash "$0" "$@"
-if $(nixos-rebuild switch ${PROFILE_NAME:+-p "$PROFILE_NAME"} --flake "./framework#fenixos" --log-format internal-json -v $@ |& nom --json); then
+set -o pipefail
+cd /home/ben/code/nixconf
+
+if [ "$UID" -ne 0 ]; then
+  nixfmt ./*.nix framework/*.nix modules/*.nix
+  exec sudo \
+    HYPRLAND_INSTANCE_SIGNATURE="$HYPRLAND_INSTANCE_SIGNATURE" \
+    ${PROFILE_NAME:+PROFILE_NAME="$PROFILE_NAME"} \
+    bash "$0" "$@"
+fi
+
+profile_args=()
+[ -n "$PROFILE_NAME" ] && profile_args=(-p "$PROFILE_NAME")
+
+if nixos-rebuild switch "${profile_args[@]}" --flake "./framework#fenixos" \
+  --log-format internal-json -v "$@" |& nom --json; then
   #sudo HYPRLAND_INSTANCE_SIGNATURE=$HYPRLAND_INSTANCE_SIGNATURE -u ben /home/ben/code/bens-ags/rebuild
-  read -p "Build successful. Commit? [y/n] " MAKE_COMMIT
+  read -r -p "Build successful. Commit? [y/n] " MAKE_COMMIT
   case $MAKE_COMMIT in
-    [Yy]* ) git add -p && git commit && sudo -u ben git push; ;;
-    * ) exit;;
+    [Yy]* ) sudo -u ben git add -p && sudo -u ben git commit && sudo -u ben git push ;;
+    * ) exit ;;
   esac
 fi
