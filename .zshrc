@@ -179,6 +179,7 @@ alias t2="cd $HOME/code/tower/tower-2"
 alias td="cd $HOME/code/tower/tower-deploy"
 alias tdb="cd $HOME/code/tower/tower-db-tools"
 alias tc="cd $HOME/code/tower/tower-cli"
+alias mm="cd $HOME/code/motherduckdb/mono"
 alias grb="git co develop && git pull && git co - && git rebase develop"
 alias gw="gh pr view --web"
 
