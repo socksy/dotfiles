@@ -65,6 +65,9 @@
    ["#1f2430" "#f28779" "#bae67e" "#ffd580" "#73d0ff" "#d4bfff" "#5ccfe6" "#cbccc6"])
  '(safe-local-variable-values
    '((eval progn
+      (when (fboundp 'set-popup-rule!)
+       (set-popup-rule! "^\\*compilation\\*" :side
+         'bottom :size 0.3 :select nil :quit t :ttl 0))
       (defun habitatat-hotswap nil
        "Hot-swap habitatat Android app"
        (let
@@ -74,6 +77,17 @@
       (add-hook 'after-save-hook
        (lambda nil (when (derived-mode-p 'kotlin-mode) (habitatat-hotswap))) nil
        t))
+     (eval progn
+      (defun habitatat-hotswap nil
+        "Hot-swap habitatat Android app"
+        (let
+            ((default-directory
+              (locate-dominating-file default-directory "flake.nix")))
+          (compile "nix develop --command just hotswap")))
+      (add-hook 'after-save-hook
+                (lambda nil
+                  (when (derived-mode-p 'kotlin-mode) (habitatat-hotswap)))
+                nil t))
      (cider-clojure-cli-aliases . ":dev:test")
      (eval define-clojure-indent (reg-cofx :defn) (reg-event-db :defn)
       (reg-event-fx :defn) (reg-fx :defn) (reg-sub :defn)
