@@ -48,7 +48,7 @@
     "mode": "hold"
   },
   "verbose": true,
-  "preferredNotifChannel": "ghostty",
+  "preferredNotifChannel": "auto",
   "autoCompactEnabled": false,
   "agentPushNotifEnabled": true
 }
