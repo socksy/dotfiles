@@ -26,9 +26,9 @@ fi;
 #promptinit
 setopt completealiases
 
-if which aws_completer &> /dev/null; then
-    complete -C aws_completer aws
-fi
+#if which aws_completer &> /dev/null; then
+#    complete -C aws_completer aws
+#fi
 
 HISTFILE=~/.histfile
 HISTSIZE=5000
