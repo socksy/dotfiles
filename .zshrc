@@ -117,7 +117,6 @@ alias nsu="nix search nixpkgs/nixos-unstable"
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 eval "$(starship init zsh)"
-[[ -s $GHOSTTY_BIN_DIR && -x ~/.config/ghostty/random-theme.sh ]] && ~/.config/ghostty/random-theme.sh
 
 ## TODO why do i have this?
 ##compdef gt
