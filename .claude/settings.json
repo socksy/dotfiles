@@ -2,7 +2,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "fable[1m]",
+  "model": "opus[1m]",
   "hooks": {
     "PreToolUse": [
       {
@@ -21,20 +21,21 @@
     "pyright-lsp@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": false,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true
+  },
+  "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    }
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
-  "tui": "fullscreen",
-  "voice": {
-    "enabled": false,
-    "mode": "hold"
-  },
+  "voiceEnabled": false,
   "showThinkingSummaries": true,
-  "verbose": true,
-  "preferredNotifChannel": "ghostty",
-  "autoCompactEnabled": false,
-  "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
     "allow": [
@@ -74,5 +75,13 @@
       "routine under scripts/ prefix: `scripts/*.sh` (setup, docs-generation helpers) treated as routine dev tooling, excluding `scripts/prod-db.sh` and `scripts/prod-redis.sh` which remain sensitive per Key internal services"
     ]
   },
-  "voiceEnabled": false
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
+  "verbose": true,
+  "preferredNotifChannel": "ghostty",
+  "autoCompactEnabled": false,
+  "agentPushNotifEnabled": true
 }
