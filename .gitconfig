@@ -70,3 +70,7 @@
 [http]
 	postBuffer = 500M
 	maxRequestBuffer = 100M
+[submodule]
+	recurse = true
+[fetch]
+  parallel = true

@@ -30,7 +30,7 @@
   },
   "assistant": {
     "default_model": {
-      "provider": "ollama",
+      "provider": "lmstudio",
       "model": "qwen2.5-coder:latest"
     },
     "version": "2"

@@ -17,7 +17,8 @@ fi
 #autoload -U compinit promptinit
 autoload -Uz compinit
 # only check if .zcompdump file is out of date once a day - when developing completions it makes sense to disable this
-if [ "$(find ~/.zcompdump -mtime 1)" ] ; then
+stale_zcompdump=(~/.zcompdump(N.mh+24))
+if (( $#stale_zcompdump )); then
   echo "Regenerating .zcompdump as it's more than a day old"
 	compinit;
 else
@@ -69,6 +70,7 @@ alias please=sudo
 alias grep="grep --color=auto"
 
 fpath=("$HOME/.zsh/functions" $fpath)
+autoload -Uz wt
 
 export EDITOR=vim
 export TERM=xterm-256color
@@ -77,7 +79,7 @@ export LEIN_FAST_TRAMPOLINE=y
 # not working atm
 #export function command_not_found_handler(){command-not-found $1; exit 1}
 
-if [[ "$(uname)" != "Darwin" ]]; then
+if [[ $OSTYPE != darwin* ]]; then
   if [[ -z "$SSH_AUTH_SOCK" ]] && command -v keychain > /dev/null; then
     eval $(keychain --eval -Q --quiet id_rsa)
   fi
@@ -91,8 +93,6 @@ else
 fi
 export _JAVA_AWT_WM_NONREPARENTING=1
 
-
-export PYTHONSTARTUP=$HOME/.pythonstartup
 
 #export NVM_DIR="$HOME/.nvm"
 #[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -117,7 +117,6 @@ alias nsu="nix search nixpkgs/nixos-unstable"
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 eval "$(starship init zsh)"
-[[ -s $GHOSTTY_BIN_DIR && -x ~/.config/ghostty/random-theme.sh ]] && ~/.config/ghostty/random-theme.sh
 
 ## TODO why do i have this?
 ##compdef gt
@@ -178,9 +177,12 @@ alias npi="nix profile install --impure"
 alias t1="cd $HOME/code/tower/tower"
 alias t2="cd $HOME/code/tower/tower-2"
 alias td="cd $HOME/code/tower/tower-deploy"
+alias tdb="cd $HOME/code/tower/tower-db-tools"
+alias tc="cd $HOME/code/tower/tower-cli"
+alias mm="cd $HOME/code/motherduckdb/mono"
 alias grb="git co develop && git pull && git co - && git rebase develop"
+alias gw="gh pr view --web"
 
 jwt-decode() {
   jq -R 'split(".") |.[0:2] | map(gsub("-"; "+") | gsub("_"; "/") | gsub("%3D"; "=") | @base64d) | map(fromjson)' <<< $1
 }
-
