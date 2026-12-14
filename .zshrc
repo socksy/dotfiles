@@ -17,7 +17,8 @@ fi
 #autoload -U compinit promptinit
 autoload -Uz compinit
 # only check if .zcompdump file is out of date once a day - when developing completions it makes sense to disable this
-if [ "$(find ~/.zcompdump -mtime 1)" ] ; then
+stale_zcompdump=(~/.zcompdump(N.mh+24))
+if (( $#stale_zcompdump )); then
   echo "Regenerating .zcompdump as it's more than a day old"
 	compinit;
 else
@@ -78,7 +79,7 @@ export LEIN_FAST_TRAMPOLINE=y
 # not working atm
 #export function command_not_found_handler(){command-not-found $1; exit 1}
 
-if [[ "$(uname)" != "Darwin" ]]; then
+if [[ $OSTYPE != darwin* ]]; then
   if [[ -z "$SSH_AUTH_SOCK" ]] && command -v keychain > /dev/null; then
     eval $(keychain --eval -Q --quiet id_rsa)
   fi
